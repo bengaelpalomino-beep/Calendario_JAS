@@ -1,0 +1,84 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #eef7f2; text-align: center; min-height: 100vh; padding: 1.5rem 1rem 6rem;
+  background: radial-gradient(circle at top, #14513f, #0b141a 65%) fixed #0b141a;
+}
+main { max-width: 640px; margin: auto; display: grid; gap: 1rem; }
+h1 { font-size: clamp(1.5rem, 6vw, 2.3rem); line-height: 1.2; }
+header p, #contador, small, details { color: #a9c0b8; }
+.flota { font-size: 3.5rem; animation: flotar 2.5s ease-in-out infinite; }
+#registro { display: grid; gap: .5rem; }
+.fila { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; }
+input {
+  flex: 1 1 180px; min-width: 0; font: inherit; color: inherit; padding: .8rem 1rem;
+  border-radius: 99px; border: 2px solid #ffffff26; background: #ffffff12;
+}
+input:focus { outline: none; border-color: #25d366; }
+
+.btn {
+  font: inherit; font-weight: 700; cursor: pointer; border: 0; border-radius: 99px;
+  padding: .8rem 1.2rem; background: #25d366; color: #06251a;
+  transition: transform .2s, box-shadow .2s, opacity .2s;
+}
+.btn:hover:not(:disabled) { transform: translateY(-2px) scale(1.03); box-shadow: 0 8px 20px #0007; }
+.btn:active:not(:disabled) { transform: scale(.96); }
+.btn:disabled { opacity: .6; cursor: not-allowed; }
+.gris { background: #ffffff26; color: #fff; }
+
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: .8rem; transition: filter .5s, opacity .5s; }
+.bloqueadas { filter: grayscale(1) blur(2px); opacity: .5; }
+.card {
+  display: flex; flex-direction: column; align-items: center; gap: .6rem;
+  padding: 1.2rem .8rem; border-radius: 1.4rem; background: #ffffff10; border: 1px solid #ffffff1f;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  transition: transform .3s, border-color .3s;
+}
+.card:hover { transform: translateY(-6px); border-color: var(--c); }
+.card p { font-size: .85rem; flex: 1; }
+.lizandro { --c: #ff9f43; }
+.benjamin { --c: #25d366; }
+.lizandro:hover { animation: temblar .5s; }
+.avatar { font-size: 2.8rem; width: 5rem; height: 5rem; line-height: 5rem; border-radius: 50%; background: var(--c); }
+.voto { width: 100%; background: var(--c); font-size: .9rem; padding: .8rem .5rem; }
+details { margin-top: 1.5rem; }
+summary { cursor: pointer; }
+details form { margin-top: .8rem; }
+
+.overlay {
+  position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center;
+  padding: 1rem; background: #000b; opacity: 0; visibility: hidden;
+  transition: opacity .3s, visibility 0s .3s;
+}
+.overlay.is-open { opacity: 1; visibility: visible; transition-delay: 0s; }
+.panel {
+  width: 100%; max-width: 440px; max-height: 90vh; max-height: 90dvh; overflow: auto;
+  display: flex; flex-direction: column; gap: .8rem; padding: 1.5rem;
+  border-radius: 1.5rem; background: #1f2c34; border: 2px solid #ffd23f;
+  transform: translateY(40px) scale(.8);
+  transition: transform .5s cubic-bezier(.2, 1.4, .4, 1);
+}
+.panel > * { flex-shrink: 0; }
+.is-open .panel { transform: none; }
+.barra { display: grid; grid-template-columns: 1fr auto; gap: .3rem; text-align: left; }
+.barra div { grid-column: 1 / -1; height: 14px; border-radius: 99px; background: #ffffff1a; overflow: hidden; }
+.barra i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #25d366, #ffd23f); transition: width 1.6s ease .3s; }
+#votantes { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; }
+#votantes li { padding: .3rem .8rem; border-radius: 99px; background: #ffffff14; font-size: .85rem; overflow-wrap: anywhere; }
+
+#toast {
+  position: fixed; left: 50%; bottom: 1rem; z-index: 20; width: min(92%, 400px); padding: 1rem;
+  border-radius: 1rem; background: #fff; color: #0b141a; font-weight: 600; white-space: pre-line;
+  box-shadow: 0 10px 30px #0008; opacity: 0; visibility: hidden;
+  transform: translate(-50%, 120%); transition: .35s;
+}
+#toast.ver { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.confeti { position: fixed; top: -20px; width: 9px; height: 14px; z-index: 30; pointer-events: none; animation: caer linear forwards; }
+
+@keyframes flotar { 50% { transform: translateY(-8px) rotate(6deg); } }
+@keyframes temblar { 25% { rotate: -4deg; } 75% { rotate: 4deg; } }
+@keyframes caer { to { transform: translateY(110vh) rotate(var(--giro)); } }
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
