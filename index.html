@@ -3,29 +3,71 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Calendario de actividades 2027</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Elección del Nuevo Admin</title>
+  <meta property="og:title" content="🗳️ Elección del Nuevo Admin del Grupo">
+  <meta property="og:description" content="Tu voto decide el futuro del grupo. ¡Entra y vota!">
   <link rel="stylesheet" href="./css/styles.css">
   <script src="./js/script.js" defer></script>
 </head>
 <body>
   <main id="principal">
-    <h1>Calendario de actividades 2027</h1>
-    <p class="sub" id="resumen"></p>
-    <div class="leyenda" id="leyenda"></div>
-    <div class="grid" id="grid"></div>
+    <header>
+      <div class="flota">🗳️</div>
+      <h1>Elección del Nuevo Admin del Grupo de WhatsApp</h1>
+      <p>Proceso 100% serio, transparente y democrático.</p>
+    </header>
+
+    <form id="registro">
+      <label for="nombre">Escribe tu nombre para votar</label>
+      <div class="fila">
+        <input id="nombre" required minlength="2" maxlength="30" autocomplete="name" placeholder="Tu nombre">
+        <button class="btn">Desbloquear 🔓</button>
+      </div>
+    </form>
+    <p id="estado" role="status"></p>
+
+    <section id="tarjetas" class="tarjetas bloqueadas">
+      <article class="card lizandro">
+        <div class="avatar">🦁</div>
+        <h2>Lizandro</h2>
+        <p>«Orden y cero audios de 5 minutos».</p>
+        <button class="btn voto" data-candidato="lizandro" disabled>Votar por Lizandro</button>
+      </article>
+      <article class="card benjamin">
+        <div class="avatar">🦅</div>
+        <h2>Benjamín</h2>
+        <p>«Stickers libres y memes para todos».</p>
+        <button class="btn voto" data-candidato="benjamin" disabled>Votar por Benjamín</button>
+      </article>
+    </section>
+    <p id="contador"></p>
+    <button id="verResultados" class="btn" hidden>🏆 Ver resultados</button>
+
+    <details>
+      <summary>🔒 Zona del organizador</summary>
+      <form id="formPin" class="fila">
+        <input id="pin" type="password" inputmode="numeric" required placeholder="PIN">
+        <button class="btn">Finalizar votación / Ver resultados</button>
+      </form>
+    </details>
   </main>
 
-  <div class="overlay" id="overlay">
-    <section class="panel" role="dialog" aria-modal="true" aria-labelledby="titulo">
-      <header class="tope">
-        <button type="button" id="ant" aria-label="Mes anterior">‹</button>
-        <div><h2 id="titulo"></h2><small id="detalle"></small></div>
-        <button type="button" id="sig" aria-label="Mes siguiente">›</button>
-        <button type="button" id="cerrar" aria-label="Cerrar">✕</button>
-      </header>
-      <ul id="lista"></ul>
+  <div id="resultados" class="overlay">
+    <section class="panel" role="dialog" aria-modal="true" aria-labelledby="ganador">
+      <div class="flota">👑</div>
+      <h2 id="ganador">¡Benjamín, ganador absoluto!</h2>
+      <p id="total"></p>
+      <div class="barra"><span>Benjamín</span><b id="n-benjamin"></b><div><i id="b-benjamin"></i></div></div>
+      <div class="barra"><span>Lizandro</span><b id="n-lizandro"></b><div><i id="b-lizandro"></i></div></div>
+      <h3>Quiénes votaron</h3>
+      <ul id="votantes"></ul>
+      <small>Escrutinio auditado por el primo de Benjamín.</small>
+      <div class="fila">
+        <button id="cerrar" class="btn">Cerrar</button>
+        <button id="reiniciar" class="btn gris">Reiniciar</button>
+      </div>
     </section>
   </div>
+  <div id="toast" role="status"></div>
 </body>
 </html>
